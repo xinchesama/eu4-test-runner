@@ -1,0 +1,19 @@
+--- a/core/src/framework_ui/hook.rs
++++ b/core/src/framework_ui/hook.rs
+@@ -125,6 +125,14 @@
+ pub fn points() -> Vec<Point> {
+-    vec![
++    let mut points = vec![
+         Point::replace(PRESENT, "40 53 48 83 ec 30 48 8b d9 48 c7 44 24 20 00 00", "frame present", present as Present, &ORIGINAL_PRESENT),
+         Point::observe(BEFORE_RESET, "40 53 48 83 ec 20 48 8b d9 48 8b 49 10 48 85 c9", "before device reset", 1, Some(before_reset), None),
+-    ]
++    ];
++    if crate::hidden::hidden_start() && std::env::var("EU4_TEST_PRIVATE_PRESENT").as_deref() == Ok("1") {
++        // A private desktop cannot display the window. Keep rendering even if
++        // Present reports S_PRESENT_OCCLUDED. The preceding negative HRESULT
++        // check remains in force for real device failures.
++        points.push(Point::write(0x16d4dd7usize, "85 c0 78 16 3d 78 08 76 08 74 0f", "private desktop: accept S_PRESENT_OCCLUDED",
++                           "85 c0 78 16 3d 78 08 76 08 90 90"));
++    }
++    points
+ }

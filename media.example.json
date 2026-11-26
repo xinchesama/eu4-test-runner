@@ -1,0 +1,9 @@
+{
+  "watch": false,
+  "record": false,
+  "ai_highlights": false,
+  "range": { "type": "all" },
+  "fps": 1,
+  "max_seconds": 120,
+  "max_mib": 16
+}

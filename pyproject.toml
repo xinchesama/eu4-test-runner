@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eu4-test-runner"
+version = "0.1.0"
+description = "Private Windows EU4 playtesting, action replay and evidence"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = ["Pillow>=10", "numpy>=1.26"]
+
+[project.optional-dependencies]
+media = ["imageio-ffmpeg>=0.5"]
+
+[project.scripts]
+eu4-test = "eu4_test.__main__:main"
+eu4-workshop = "eu4_test.workshop_runner:main"
+
+[tool.setuptools.packages.find]
+include = ["eu4_test*"]

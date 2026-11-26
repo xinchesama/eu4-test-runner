@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.local/
+runs/
+config.local.json
+media.local.json
+*.egg-info/
+build/
+dist/
+*.eu4
+*.mp4
